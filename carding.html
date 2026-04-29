@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carding & Skimming - Cyber Awareness</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Courier New', monospace; }
+
+    body {
+      background:black;
+      color:#00ffc3;
+      overflow-x:hidden;
+    }
+
+    header {
+      position:fixed;
+      width:100%;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.6);
+      z-index:10;
+    }
+
+    header a {
+      color:#00ffc3;
+      margin-left:20px;
+      text-decoration:none;
+    }
+
+    .binary {
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .binary span {
+      position:absolute;
+      color:rgba(0,255,170,0.2);
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform:translateY(-100vh); }
+      100% { transform:translateY(100vh); }
+    }
+
+    section {
+      position:relative;
+      z-index:2;
+      padding:120px 20px;
+      text-align:center;
+    }
+
+    h1 {
+      font-size:2.8rem;
+      text-shadow:0 0 10px #00ffc3;
+    }
+
+    h2 {
+      margin-top:40px;
+    }
+
+    p {
+      max-width:750px;
+      margin:15px auto;
+      color:#aaffee;
+      line-height:1.7;
+    }
+
+    .grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .card {
+      background:#0a0a0a;
+      border:1px solid #00ffc3;
+      padding:20px;
+      margin:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,255,195,0.2);
+      width:250px;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#050505;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>CYBER</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Quizsite.html">Quiz</a>
+    <a href="Link canva.html">Presentasi</a>
+    
+  </nav>
+</header>
+
+<div class="binary" id="binary"></div>
+
+<section>
+  <h1>CARDING & SKIMMING</h1>
+  <p>
+    Carding adalah kejahatan digital yang menggunakan data kartu kredit/debit orang lain secara ilegal
+    untuk melakukan transaksi. Skimming adalah teknik mencuri data kartu dengan alat khusus tanpa diketahui korban.
+  </p>
+
+  <h2>Perbedaan Carding & Skimming</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Carding</h3>
+      <p>Menggunakan data kartu yang sudah dicuri untuk transaksi online.</p>
+    </div>
+
+    <div class="card">
+      <h3>Skimming</h3>
+      <p>Mencuri data kartu langsung dari mesin ATM atau EDC menggunakan alat ilegal.</p>
+    </div>
+  </div>
+
+  <h2>Bagaimana Terjadi?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Data Bocor</h3>
+      <p>Informasi kartu didapat dari phishing atau kebocoran data.</p>
+    </div>
+
+    <div class="card">
+      <h3>Alat Skimmer</h3>
+      <p>Dipasang di ATM untuk merekam data kartu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Transaksi Ilegal</h3>
+      <p>Pelaku menggunakan data untuk belanja tanpa izin.</p>
+    </div>
+  </div>
+
+  <h2>Dampak</h2>
+  <div class="grid">
+    <div class="card">Kehilangan uang</div>
+    <div class="card">Penyalahgunaan identitas</div>
+    <div class="card">Kerugian finansial besar</div>
+    <div class="card">Gangguan keamanan data</div>
+  </div>
+
+  <h2>Cara Mencegah</h2>
+  <div class="grid">
+    <div class="card">Tutup PIN saat di ATM</div>
+    <div class="card">Periksa mesin ATM sebelum digunakan</div>
+    <div class="card">Aktifkan notifikasi transaksi</div>
+    <div class="card">Jangan bagikan data kartu</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Cyber Awareness</p>
+</footer>
+
+<script>
+const binaryContainer = document.getElementById('binary');
+
+function createBinary(){
+  const span = document.createElement('span');
+  span.innerText = Math.random()>0.5?'1':'0';
+  span.style.left = Math.random()*window.innerWidth+'px';
+  span.style.animationDuration = (Math.random()*3+2)+'s';
+  span.style.fontSize = (Math.random()*12+10)+'px';
+  binaryContainer.appendChild(span);
+  setTimeout(()=>span.remove(),5000);
+}
+
+setInterval(createBinary,50);
+</script>
+
+</body>
+</html>

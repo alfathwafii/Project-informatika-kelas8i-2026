@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pencurian Identitas - Cyber Awareness</title>
+
+  <style>
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Courier New', monospace;
+    }
+
+    body {
+      background:black;
+      color:#00ffc3;
+      overflow-x:hidden;
+    }
+
+    header {
+      position:fixed;
+      width:100%;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.6);
+      z-index:10;
+    }
+
+    header a {
+      color:#00ffc3;
+      margin-left:20px;
+      text-decoration:none;
+    }
+
+    .binary {
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .binary span {
+      position:absolute;
+      color:rgba(0,255,170,0.2);
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform:translateY(-100vh); }
+      100% { transform:translateY(100vh); }
+    }
+
+    section {
+      position:relative;
+      z-index:2;
+      padding:120px 20px;
+      text-align:center;
+    }
+
+    h1 {
+      font-size:2.8rem;
+      text-shadow:0 0 10px #00ffc3;
+    }
+
+    h2 {
+      margin-top:40px;
+    }
+
+    p {
+      max-width:750px;
+      margin:15px auto;
+      color:#aaffee;
+      line-height:1.7;
+    }
+
+    .grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .card {
+      background:#0a0a0a;
+      border:1px solid #00ffc3;
+      padding:20px;
+      margin:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,255,195,0.2);
+      width:250px;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#050505;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>CYBER</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Quizsite.html">Quiz</a>
+    <a href="Link canva.html">Presentasi</a>
+  </nav>
+</header>
+
+<div class="binary" id="binary"></div>
+
+<section id="identity-theft">
+  <h1>PENCURIAN IDENTITAS</h1>
+  <p>
+    Pencurian identitas adalah kejahatan digital ketika seseorang mencuri data pribadi orang lain,
+    seperti nama, nomor identitas, akun digital, atau informasi keuangan untuk digunakan
+    secara ilegal demi penipuan atau keuntungan pribadi.
+  </p>
+
+  <h2>Data yang Sering Dicuri</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Data Pribadi</h3>
+      <p>Nama, alamat, nomor telepon, dan dokumen penting.</p>
+    </div>
+
+    <div class="card">
+      <h3>Akun Digital</h3>
+      <p>Email, media sosial, dan akun online lainnya.</p>
+    </div>
+
+    <div class="card">
+      <h3>Data Finansial</h3>
+      <p>Kartu kredit, rekening bank, dan dompet digital.</p>
+    </div>
+  </div>
+
+  <h2>Bagaimana Terjadi?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Phishing</h3>
+      <p>Korban diarahkan ke situs palsu untuk mencuri data.</p>
+    </div>
+
+    <div class="card">
+      <h3>Malware</h3>
+      <p>Virus mencuri informasi penting dari perangkat.</p>
+    </div>
+
+    <div class="card">
+      <h3>Kebocoran Data</h3>
+      <p>Data bocor dari perusahaan atau platform online.</p>
+    </div>
+  </div>
+
+  <h2>Dampak</h2>
+  <div class="grid">
+    <div class="card">Akun diretas</div>
+    <div class="card">Kerugian finansial</div>
+    <div class="card">Penipuan atas nama korban</div>
+    <div class="card">Reputasi rusak</div>
+  </div>
+
+  <h2>Cara Pencegahan</h2>
+  <div class="grid">
+    <div class="card">Gunakan password kuat</div>
+    <div class="card">Aktifkan 2FA</div>
+    <div class="card">Jangan klik link mencurigakan</div>
+    <div class="card">Periksa keamanan akun rutin</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Cyber Awareness</p>
+</footer>
+
+<script>
+const binaryContainer = document.getElementById('binary');
+
+function createBinary(){
+  const span = document.createElement('span');
+  span.innerText = Math.random()>0.5 ? '1' : '0';
+  span.style.left = Math.random()*window.innerWidth + 'px';
+  span.style.animationDuration = (Math.random()*3+2)+'s';
+  span.style.fontSize = (Math.random()*12+10)+'px';
+  binaryContainer.appendChild(span);
+  setTimeout(()=>span.remove(),5000);
+}
+
+setInterval(createBinary,50);
+</script>
+
+</body>
+</html>

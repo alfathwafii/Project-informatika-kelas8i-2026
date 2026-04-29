@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinjol Ilegal - Cyber Awareness</title>
+
+  <style>
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Courier New', monospace;
+    }
+
+    body {
+      background:black;
+      color:#00ffc3;
+      overflow-x:hidden;
+    }
+
+    header {
+      position:fixed;
+      width:100%;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.6);
+      z-index:10;
+    }
+
+    header a {
+      color:#00ffc3;
+      margin-left:20px;
+      text-decoration:none;
+    }
+
+    .binary {
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .binary span {
+      position:absolute;
+      color:rgba(0,255,170,0.2);
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform:translateY(-100vh); }
+      100% { transform:translateY(100vh); }
+    }
+
+    section {
+      position:relative;
+      z-index:2;
+      padding:120px 20px;
+      text-align:center;
+    }
+
+    h1 {
+      font-size:2.8rem;
+      text-shadow:0 0 10px #00ffc3;
+    }
+
+    h2 {
+      margin-top:40px;
+    }
+
+    p {
+      max-width:750px;
+      margin:15px auto;
+      color:#aaffee;
+      line-height:1.7;
+    }
+
+    .grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .card {
+      background:#0a0a0a;
+      border:1px solid #00ffc3;
+      padding:20px;
+      margin:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,255,195,0.2);
+      width:250px;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#050505;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>CYBER</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Quizsite.html">Quiz</a>
+    <a href="Link canva.html">Presentasi</a>
+  </nav>
+</header>
+
+<div class="binary" id="binary"></div>
+
+<section id="illegal-loan">
+  <h1>PINJOL ILEGAL</h1>
+  <p>
+    Pinjaman online ilegal adalah layanan pinjaman digital yang beroperasi tanpa izin resmi,
+    sering menggunakan ancaman, bunga tinggi, penyalahgunaan data pribadi,
+    dan metode penagihan yang merugikan korban.
+  </p>
+
+  <h2>Ciri-Ciri Pinjol Ilegal</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Tidak Terdaftar Resmi</h3>
+      <p>Tidak memiliki izin dari otoritas keuangan.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bunga Sangat Tinggi</h3>
+      <p>Biaya pinjaman tidak wajar dan memberatkan.</p>
+    </div>
+
+    <div class="card">
+      <h3>Akses Data Berlebihan</h3>
+      <p>Meminta akses kontak, galeri, dan data pribadi.</p>
+    </div>
+  </div>
+
+  <h2>Bahaya Pinjol Ilegal</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Penyalahgunaan Data</h3>
+      <p>Data korban digunakan untuk ancaman atau intimidasi.</p>
+    </div>
+
+    <div class="card">
+      <h3>Teror Penagihan</h3>
+      <p>Penagihan kasar melalui telepon atau pesan.</p>
+    </div>
+
+    <div class="card">
+      <h3>Kerugian Finansial</h3>
+      <p>Utang membengkak karena bunga ekstrem.</p>
+    </div>
+  </div>
+
+  <h2>Dampak</h2>
+  <div class="grid">
+    <div class="card">Kehilangan privasi</div>
+    <div class="card">Stres psikologis</div>
+    <div class="card">Kerugian ekonomi</div>
+    <div class="card">Ancaman sosial</div>
+  </div>
+
+  <h2>Cara Mencegah</h2>
+  <div class="grid">
+    <div class="card">Cek legalitas layanan</div>
+    <div class="card">Jangan mudah tergiur pinjaman cepat</div>
+    <div class="card">Lindungi data pribadi</div>
+    <div class="card">Gunakan layanan resmi terpercaya</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Cyber Awareness</p>
+</footer>
+
+<script>
+const binaryContainer = document.getElementById('binary');
+
+function createBinary(){
+  const span = document.createElement('span');
+  span.innerText = Math.random()>0.5 ? '1' : '0';
+  span.style.left = Math.random()*window.innerWidth + 'px';
+  span.style.animationDuration = (Math.random()*3+2)+'s';
+  span.style.fontSize = (Math.random()*12+10)+'px';
+  binaryContainer.appendChild(span);
+  setTimeout(()=>span.remove(),5000);
+}
+
+setInterval(createBinary,50);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing - Cyber Awareness</title>
+  <style>
+    /* Overlay glitch */
+#glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: #00ffc3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+}
+
+#glitch-overlay.active {
+  opacity: 1;
+}
+
+/* efek glitch text */
+.glitch {
+  animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+  100% { transform: translate(0); }
+}
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Courier New', monospace; }
+
+    body {
+      background:black;
+      color:#00ffc3;
+      overflow-x:hidden;
+    }
+
+    header {
+      position:fixed;
+      width:100%;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.6);
+      z-index:10;
+    }
+
+    header a {
+      color:#00ffc3;
+      margin-left:20px;
+      text-decoration:none;
+    }
+
+    .binary {
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .binary span {
+      position:absolute;
+      color:rgba(0,255,170,0.2);
+      animation:fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform:translateY(-100vh); }
+      100% { transform:translateY(100vh); }
+    }
+
+    section {
+      position:relative;
+      z-index:2;
+      padding:120px 20px;
+      text-align:center;
+    }
+
+    h1 { font-size:2.8rem; text-shadow:0 0 10px #00ffc3; }
+    h2 { margin-top:40px; }
+
+    p { max-width:700px; margin:15px auto; color:#aaffee; line-height:1.7; }
+
+    .card {
+      background:#0a0a0a;
+      border:1px solid #00ffc3;
+      padding:20px;
+      margin:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,255,195,0.2);
+    }
+
+    .grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#050505;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>CYBER</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Quizsite.html">Quiz</a>
+    <a href="Link canva.html">Presentasi</a>
+  </nav>
+</header>
+
+<div class="binary" id="binary"></div>
+
+<section>
+  <h1>PHISHING</h1>
+  <p>Phishing adalah metode penipuan digital yang digunakan untuk mencuri informasi penting dengan cara menyamar sebagai pihak terpercaya.</p>
+
+  <h2>Bagaimana Cara Kerjanya?</h2>
+  <p>Pelaku biasanya mengirim email, pesan, atau link palsu yang terlihat seperti resmi. Ketika korban memasukkan data, informasi tersebut langsung dicuri.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Email Palsu</h3>
+      <p>Email yang terlihat seperti dari bank atau perusahaan besar.</p>
+    </div>
+
+    <div class="card">
+      <h3>Website Tiruan</h3>
+      <p>Halaman login yang mirip asli untuk menjebak korban.</p>
+    </div>
+
+    <div class="card">
+      <h3>Link Berbahaya</h3>
+      <p>Link yang mengarah ke situs pencuri data.</p>
+    </div>
+  </div>
+
+  <h2>Dampak Phishing</h2>
+  <p>Phishing dapat menyebabkan pencurian akun, kehilangan uang, dan penyalahgunaan identitas.</p>
+
+  <h2>Cara Mencegah</h2>
+  <div class="grid">
+    <div class="card">Periksa alamat URL</div>
+    <div class="card">Jangan klik link sembarangan</div>
+    <div class="card">Gunakan 2FA</div>
+    <div class="card">Jaga kerahasiaan data</div>
+  </div>
+
+</section>
+</section>
+
+<footer>
+  <p>© 2026 Cyber Awareness</p>
+</footer>
+
+
+<script>
+const binaryContainer = document.getElementById('binary');
+
+function createBinary(){
+  const span = document.createElement('span');
+  span.innerText = Math.random()>0.5?'1':'0';
+  span.style.left = Math.random()*window.innerWidth+'px';
+  span.style.animationDuration = (Math.random()*3+2)+'s';
+  span.style.fontSize = (Math.random()*12+10)+'px';
+  binaryContainer.appendChild(span);
+  setTimeout(()=>span.remove(),5000);
+}
+
+setInterval(createBinary,50);
+</script>
+
+</body>
+</html>

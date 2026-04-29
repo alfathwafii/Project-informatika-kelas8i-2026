@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Kejahatan Digital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Space Grotesk', sans-serif; }
+
+    .binary-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; z-index: 0; pointer-events: none;
+    }
+    .binary-col {
+      position: absolute; top: -100%; font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; line-height: 1.4; writing-mode: vertical-lr;
+      animation: fall linear infinite; opacity: 0.07;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10%); }
+      100% { transform: translateY(120%); }
+    }
+
+    .card-glass {
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 255, 136, 0.12);
+    }
+
+    .option-btn {
+      transition: all 0.2s ease;
+      border: 1px solid rgba(0, 255, 136, 0.15);
+      background: rgba(0, 255, 136, 0.04);
+    }
+    .option-btn:hover:not(.answered) {
+      border-color: rgba(0, 255, 136, 0.5);
+      background: rgba(0, 255, 136, 0.1);
+    }
+    .option-btn.correct {
+      border-color: #00ff88 !important;
+      background: rgba(0, 255, 136, 0.2) !important;
+    }
+    .option-btn.wrong {
+      border-color: #ff4466 !important;
+      background: rgba(255, 68, 102, 0.15) !important;
+    }
+
+    .progress-fill {
+      transition: width 0.4s ease;
+    }
+
+    .fade-in { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-ring {
+      transition: stroke-dashoffset 1.5s ease;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <header>
+  <div>Kembali? V</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Phising.html">Phishing</a>
+    <a href="Childgroom.html">Child Grooming</a>
+    <a href="VirusandMalware.html">Malware</a>
+    <a href="Deepfaking.html">Deepfake</a>
+  </nav>
+</header>
+ <body class="h-full overflow-auto" style="background: #060606; color: #e0e0e0;"><!-- Binary Background -->
+  <div class="binary-bg" id="binaryBg"></div><!-- Main Container -->
+  <div class="relative z-10 w-full h-full flex items-center justify-center p-4"><!-- Start Screen -->
+   <div id="startScreen" class="card-glass rounded-2xl p-8 md:p-12 max-w-lg w-full text-center fade-in">
+    <div class="mb-6">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4" style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.25);"><i data-lucide="shield-alert" style="width:32px;height:32px;color:#00ff88;"></i>
+     </div>
+     <h1 id="quizTitle" class="text-2xl md:text-3xl font-bold mb-2" style="color:#00ff88; font-family:'JetBrains Mono',monospace;">Quiz Kejahatan Digital</h1>
+     <p class="text-sm opacity-60 leading-relaxed">Uji pengetahuanmu tentang ancaman siber, phishing, malware, social engineering, dan keamanan digital lainnya.</p>
+    </div>
+    <div class="flex items-center justify-between text-xs opacity-50 mb-6 px-4"><span>25 Soal</span><span>•</span><span>Pilihan Ganda</span><span>•</span><span>Skor Instan</span>
+    </div><button id="startBtn" onclick="startQuiz()" class="w-full py-3 rounded-xl font-semibold text-sm tracking-wide transition-all hover:scale-[1.02]" style="background:#00ff88; color:#060606;"> Mulai Quiz </button>
+   </div><!-- Quiz Screen -->
+   <div id="quizScreen" class="hidden card-glass rounded-2xl p-6 md:p-8 max-w-2xl w-full fade-in"><!-- Header -->
+    <div class="flex items-center justify-between mb-4 text-xs opacity-60"><span id="qNumber" style="font-family:'JetBrains Mono',monospace;">Soal 1/25</span> <span id="qScore" style="font-family:'JetBrains Mono',monospace;">Skor: 0</span>
+    </div><!-- Progress -->
+    <div class="w-full h-1 rounded-full mb-6" style="background:rgba(0,255,136,0.1);">
+     <div id="progressBar" class="h-full rounded-full progress-fill" style="background:#00ff88; width:0%;"></div>
+    </div><!-- Question -->
+    <p id="questionText" class="text-base md:text-lg font-medium mb-6 leading-relaxed" style="min-height:60px;"></p><!-- Options -->
+    <div id="optionsContainer" class="space-y-3 mb-6"></div><!-- Explanation -->
+    <div id="explanation" class="hidden text-sm p-4 rounded-xl mb-4 leading-relaxed" style="background:rgba(0,255,136,0.06); border:1px solid rgba(0,255,136,0.1);"></div><!-- Next Button --> <button id="nextBtn" class="hidden w-full py-3 rounded-xl font-semibold text-sm tracking-wide transition-all hover:scale-[1.02]" style="background:#00ff88; color:#060606;" onclick="nextQuestion()"> Selanjutnya </button>
+   </div><!-- Result Screen -->
+   <div id="resultScreen" class="hidden card-glass rounded-2xl p-8 md:p-12 max-w-lg w-full text-center fade-in">
+    <div class="mb-6">
+     <svg width="140" height="140" class="mx-auto mb-4"><circle cx="70" cy="70" r="60" fill="none" stroke="rgba(0,255,136,0.1)" stroke-width="8" /> <circle id="scoreRing" cx="70" cy="70" r="60" fill="none" stroke="#00ff88" stroke-width="8" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 70 70)" class="score-ring" /> <text x="70" y="65" text-anchor="middle" fill="#00ff88" font-size="28" font-weight="700" font-family="JetBrains Mono" id="scoreText">
+       0
+      </text> <text x="70" y="85" text-anchor="middle" fill="#e0e0e0" font-size="11" opacity="0.5">
+       /25
+      </text>
+     </svg>
+     <h2 class="text-xl font-bold mb-1" id="resultTitle" style="color:#00ff88;">Hasil Quiz</h2>
+     <p class="text-sm opacity-50" id="resultMsg"></p>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+     <div class="p-3 rounded-xl" style="background:rgba(0,255,136,0.06);">
+      <div class="text-lg font-bold" style="color:#00ff88;" id="rCorrect">
+       0
+      </div>
+      <div class="text-xs opacity-50">
+       Benar
+      </div>
+     </div>
+     <div class="p-3 rounded-xl" style="background:rgba(255,68,102,0.06);">
+      <div class="text-lg font-bold" style="color:#ff4466;" id="rWrong">
+       0
+      </div>
+      <div class="text-xs opacity-50">
+       Salah
+      </div>
+     </div>
+     <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04);">
+      <div class="text-lg font-bold" id="rPercent">
+       0%
+      </div>
+      <div class="text-xs opacity-50">
+       Akurasi
+      </div>
+     </div>
+    </div><button onclick="resetQuiz()" class="w-full py-3 rounded-xl font-semibold text-sm tracking-wide transition-all hover:scale-[1.02]" style="background:#00ff88; color:#060606;"> Ulangi Quiz </button>
+   </div>
+  </div>
+  <script>
+// Binary background
+(function() {
+  const bg = document.getElementById('binaryBg');
+  const cols = Math.floor(window.innerWidth / 22);
+  for (let i = 0; i < cols; i++) {
+    const col = document.createElement('div');
+    col.className = 'binary-col';
+    col.style.left = (i * 22) + 'px';
+    col.style.animationDuration = (8 + Math.random() * 14) + 's';
+    col.style.animationDelay = (-Math.random() * 20) + 's';
+    col.style.color = '#00ff88';
+    let text = '';
+    for (let j = 0; j < 60; j++) text += Math.random() > 0.5 ? '1' : '0';
+    col.textContent = text;
+    bg.appendChild(col);
+  }
+})();
+
+const questions = [
+  { q: "Apa itu phishing?", o: ["Serangan dengan meniru identitas pihak terpercaya untuk mencuri data", "Memancing orang agar mendapatkan apa yang dia inginkan", "Teknik membobol WiFi", "Software untuk mengedit foto"], a: 0, e: "Phishing adalah upaya penipuan dengan menyamar sebagai entitas terpercaya melalui email, SMS, atau website palsu untuk mencuri informasi sensitif." },
+  { q: "Apa kepanjangan dari DDoS?", o: ["Distributed Denial of Service", "Direct Data Over System", "Digital Distribution of Software", "Dynamic Domain of Security"], a: 0, e: "DDoS (Distributed Denial of Service) adalah serangan yang membanjiri server dengan lalu lintas palsu sehingga layanan menjadi tidak dapat diakses." },
+  { q: "Malware jenis apa yang mengenkripsi file korban dan meminta tebusan?", o: ["Trojan", "Worm", "Ransomware", "Adware"], a: 2, e: "Ransomware mengenkripsi data korban dan meminta pembayaran (biasanya cryptocurrency) sebagai tebusan untuk mengembalikan akses." },
+  { q: "Apa itu social engineering dalam konteks keamanan siber?", o: ["Membangun jaringan sosial aman", "Memanipulasi psikologi manusia untuk mendapatkan informasi rahasia", "Membuat akun media sosial palsu", "Mengembangkan software sosial media"], a: 1, e: "Social engineering memanfaatkan kelemahan psikologis manusia seperti kepercayaan, rasa takut, atau urgensi untuk mendapatkan akses ke sistem atau informasi." },
+  { q: "Apa yang dimaksud dengan keylogger?", o: ["Software untuk mengatur keyboard", "Program yang merekam setiap ketukan keyboard", "Alat untuk memperbaiki keyboard rusak", "Aplikasi shortcut keyboard"], a: 1, e: "Keylogger merekam semua input keyboard termasuk password, pesan, dan data sensitif lainnya tanpa sepengetahuan pengguna." },
+  { q: "Apa itu Man-in-the-Middle (MitM) attack?", o: ["Serangan fisik pada server", "Penyerang menyadap komunikasi antara dua pihak", "Teknik mengubah tampilan website", "Metode backup data"], a: 1, e: "Dalam MitM attack, penyerang diam-diam menyadap dan bisa memodifikasi komunikasi antara dua pihak yang mengira mereka berkomunikasi langsung." },
+  { q: "Apa fungsi utama firewall?", o: ["Mempercepat internet", "Memfilter lalu lintas jaringan berdasarkan aturan keamanan", "Menghapus virus", "Mengenkripsi semua data"], a: 1, e: "Firewall bertindak sebagai penghalang antara jaringan internal dan eksternal, memfilter lalu lintas berdasarkan aturan keamanan yang ditentukan." },
+  { q: "Apa itu zero-day exploit?", o: ["Serangan pada hari pertama kerja", "Eksploitasi celah keamanan yang belum diketahui vendor", "Virus yang aktif di tengah malam", "Teknik hacking pemula"], a: 1, e: "Zero-day exploit memanfaatkan kerentanan software yang belum diketahui atau diperbaiki oleh pengembang, sehingga tidak ada patch yang tersedia." },
+  { q: "Apa yang dimaksud dengan dark web?", o: ["Internet saat malam hari", "Bagian internet yang memerlukan software khusus untuk diakses", "Website dengan tema gelap", "Internet tanpa gambar"], a: 1, e: "Dark web adalah bagian internet yang tersembunyi dan hanya dapat diakses melalui software khusus seperti Tor Browser, sering digunakan untuk aktivitas ilegal." },
+  { q: "Apa itu SQL Injection?", o: ["Teknik mengoptimasi database", "Menyisipkan kode SQL berbahaya ke dalam input aplikasi", "Cara membuat database baru", "Metode backup SQL"], a: 1, e: "SQL Injection menyisipkan perintah SQL berbahaya melalui input pengguna untuk mengakses, mengubah, atau menghapus data di database." },
+  { q: "Apa itu two-factor authentication (2FA)?", o: ["Login dengan dua password", "Verifikasi identitas menggunakan dua metode berbeda", "Menggunakan dua antivirus", "Membuat dua akun"], a: 1, e: "2FA menambah lapisan keamanan dengan memerlukan dua bentuk verifikasi, misalnya password + kode OTP yang dikirim ke ponsel." },
+  { q: "Apa yang dilakukan Trojan Horse dalam komputer?", o: ["Mempercepat sistem", "Menyamar sebagai program berguna tapi mengandung kode berbahaya", "Membersihkan virus", "Mengupdate software"], a: 1, e: "Trojan Horse menyamar sebagai software yang sah untuk mengelabui pengguna agar menginstalnya, lalu memberikan akses backdoor kepada penyerang." },
+  { q: "Apa itu credential stuffing?", o: ["Mengisi formulir otomatis", "Mencoba kombinasi username/password curian di berbagai layanan", "Membuat password kuat", "Menyimpan password di cloud"], a: 1, e: "Credential stuffing menggunakan data login curian dari satu layanan untuk mencoba masuk ke layanan lain, memanfaatkan kebiasaan pengguna memakai password yang sama." },
+  { q: "Apa tujuan utama dari enkripsi data?", o: ["Memperkecil ukuran file", "Melindungi kerahasiaan data dengan mengubahnya menjadi format tidak terbaca", "Mempercepat transfer data", "Menghapus data duplikat"], a: 1, e: "Enkripsi mengubah data menjadi ciphertext yang tidak bisa dibaca tanpa kunci dekripsi, melindungi kerahasiaan data saat disimpan atau dikirim." },
+  { q: "Apa itu botnet?", o: ["Jaringan robot fisik", "Kumpulan komputer terinfeksi yang dikendalikan penyerang secara remote", "Software chatbot", "Jaringan internet cepat"], a: 1, e: "Botnet adalah jaringan komputer yang telah diinfeksi malware dan dikendalikan oleh penyerang untuk melancarkan serangan DDoS, spam, atau aktivitas berbahaya lainnya." },
+  { q: "Apa itu identity theft (pencurian identitas)?", o: ["Lupa password sendiri", "Penggunaan ilegal data pribadi seseorang untuk keuntungan pelaku", "Membuat akun anonim", "Mengubah nama di media sosial"], a: 1, e: "Identity theft terjadi ketika seseorang mencuri dan menggunakan informasi pribadi orang lain seperti nama, KTP, atau data finansial untuk tujuan kriminal." },
+  { q: "Apa fungsi VPN (Virtual Private Network)?", o: ["Mempercepat internet", "Membuat koneksi terenkripsi dan menyembunyikan alamat IP", "Menghapus iklan", "Mengunduh file lebih cepat"], a: 1, e: "VPN mengenkripsi koneksi internet dan merutekannya melalui server lain, melindungi privasi dan menyembunyikan lokasi serta aktivitas online pengguna." },
+  { q: "Apa itu spear phishing?", o: ["Phishing massal ke banyak orang", "Serangan phishing yang ditargetkan ke individu atau organisasi tertentu", "Memancing ikan dengan tombak", "Teknik memblokir spam"], a: 1, e: "Spear phishing adalah phishing yang dipersonalisasi dan ditargetkan, menggunakan informasi spesifik tentang korban untuk membuat serangan lebih meyakinkan." },
+  { q: "Apa itu cryptocurrency dalam konteks kejahatan digital?", o: ["Uang kertas digital", "Mata uang digital yang sering digunakan untuk transaksi ilegal karena sifat anonimnya", "Software antivirus", "Program mining data"], a: 1, e: "Cryptocurrency seperti Bitcoin sering digunakan dalam transaksi kejahatan siber karena sulit dilacak, termasuk untuk pembayaran ransomware dan transaksi dark web." },
+  { q: "Apa yang dimaksud dengan brute force attack?", o: ["Merusak komputer secara fisik", "Mencoba semua kemungkinan kombinasi password secara sistematis", "Serangan dengan tenaga besar", "Mereset password paksa"], a: 1, e: "Brute force attack mencoba setiap kombinasi password yang mungkin hingga menemukan yang benar, efektif terhadap password yang pendek atau sederhana." },
+  { q: "Apa itu deepfake?", o: ["Filter foto biasa", "Konten palsu yang dibuat dengan AI untuk meniru wajah atau suara seseorang", "Screenshot palsu", "Website tiruan"], a: 1, e: "Deepfake menggunakan kecerdasan buatan untuk membuat video, audio, atau gambar palsu yang sangat meyakinkan, berpotensi untuk penipuan dan disinformasi." },
+  { q: "UU ITE di Indonesia mengatur tentang apa?", o: ["Hanya tentang e-commerce", "Informasi dan Transaksi Elektronik termasuk kejahatan siber", "Hanya tentang media sosial", "Pajak internet"], a: 1, e: "UU ITE (UU No. 19/2016) mengatur tentang informasi dan transaksi elektronik, termasuk perlindungan data, konten ilegal, dan sanksi kejahatan siber di Indonesia." },
+  { q: "Apa itu scareware?", o: ["Software yang menakut-nakuti pengguna agar membeli/menginstall program palsu", "Antivirus terbaik", "Game horor", "Software pembuat film horor"], a: 0, e: "Scareware menampilkan peringatan keamanan palsu untuk menakuti pengguna agar membeli software tidak berguna atau menginstal malware." },
+  { q: "Apa itu data breach?", o: ["Pencadangan data rutin", "Akses tidak sah yang mengakibatkan pencurian atau kebocoran data", "Update database", "Transfer data antar server"], a: 1, e: "Data breach terjadi ketika data sensitif diakses, dicuri, atau diekspos oleh pihak yang tidak berwenang, bisa berdampak pada jutaan pengguna." },
+  { q: "Apa praktik terbaik untuk membuat password yang aman?", o: ["Menggunakan tanggal lahir", "Menggunakan nama hewan peliharaan", "Kombinasi huruf besar-kecil, angka, dan simbol minimal 12 karakter", "Menggunakan kata 'password'"], a: 2, e: "Password kuat mengkombinasikan huruf besar-kecil, angka, dan simbol dengan panjang minimal 12 karakter, serta unik untuk setiap layanan." }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function startQuiz() {
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('fade-in');
+  currentQ = 0; score = 0; answered = false;
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('qNumber').textContent = `Soal ${currentQ + 1}/25`;
+  document.getElementById('qScore').textContent = `Skor: ${score}`;
+  document.getElementById('progressBar').style.width = ((currentQ) / 25 * 100) + '%';
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('explanation').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn w-full text-left p-4 rounded-xl text-sm leading-relaxed';
+    btn.innerHTML = `<span class="inline-block w-6 h-6 rounded-full text-center text-xs leading-6 mr-3" style="background:rgba(0,255,136,0.1);color:#00ff88;font-family:'JetBrains Mono',monospace;">${String.fromCharCode(65+i)}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    container.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const btns = document.querySelectorAll('.option-btn');
+
+  btns.forEach(b => b.classList.add('answered'));
+  btns[q.a].classList.add('correct');
+
+  if (idx === q.a) {
+    score++;
+    document.getElementById('qScore').textContent = `Skor: ${score}`;
+  } else {
+    btn.classList.add('wrong');
+  }
+
+  const exp = document.getElementById('explanation');
+  exp.innerHTML = `<span style="color:#00ff88;font-weight:600;">Penjelasan:</span> ${q.e}`;
+  exp.classList.remove('hidden');
+
+  const nb = document.getElementById('nextBtn');
+  nb.textContent = currentQ < 24 ? 'Selanjutnya' : 'Lihat Hasil';
+  nb.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= 25) {
+    showResult();
+  } else {
+    document.getElementById('quizScreen').classList.add('fade-in');
+    showQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  const rs = document.getElementById('resultScreen');
+  rs.classList.remove('hidden');
+  rs.classList.add('fade-in');
+
+  const pct = Math.round(score / 25 * 100);
+  const wrong = 25 - score;
+  document.getElementById('rCorrect').textContent = score;
+  document.getElementById('rWrong').textContent = wrong;
+  document.getElementById('rPercent').textContent = pct + '%';
+  document.getElementById('scoreText').textContent = score;
+
+  const offset = 377 - (377 * score / 25);
+  setTimeout(() => {
+    document.getElementById('scoreRing').style.strokeDashoffset = offset;
+  }, 100);
+
+  let msg = '';
+  if (pct >= 90) msg = 'Keren! Sekarang kamu bisa menjadi ahli siber! 🛡️';
+  else if (pct >= 70) msg = 'Bagus! Pengetahuanmu cukup solid. 💪';
+  else if (pct >= 50) msg = 'Lumayan, teruskan pengetahuan mu! 📚';
+  else msg = 'Maaf yah, kamu harus belajar lebih giat lagi. 🔐';
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function resetQuiz() {
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('scoreRing').style.strokeDashoffset = 377;
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('startScreen').classList.add('fade-in');
+}
+
+// Element SDK
+const defaultConfig = {
+  quiz_title: 'Quiz Kejahatan Digital',
+  start_button_text: 'Mulai Quiz',
+  background_color: '#060606',
+  accent_color: '#00ff88',
+  text_color: '#e0e0e0',
+  surface_color: 'rgba(10,10,10,0.75)',
+  wrong_color: '#ff4466',
+  font_family: 'Space Grotesk',
+  font_size: 16
+};
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const t = config.quiz_title || defaultConfig.quiz_title;
+      const b = config.start_button_text || defaultConfig.start_button_text;
+      const accent = config.accent_color || defaultConfig.accent_color;
+      const bg = config.background_color || defaultConfig.background_color;
+      const txt = config.text_color || defaultConfig.text_color;
+      const font = config.font_family || defaultConfig.font_family;
+      const size = config.font_size || defaultConfig.font_size;
+
+      document.getElementById('quizTitle').textContent = t;
+      document.getElementById('startBtn').textContent = b;
+      document.body.style.background = bg;
+      document.body.style.color = txt;
+      document.body.style.fontFamily = `${font}, sans-serif`;
+      document.body.style.fontSize = size + 'px';
+
+      document.querySelectorAll('[style*="color:#00ff88"], [style*="color: #00ff88"]').forEach(el => {
+        el.style.color = accent;
+      });
+    },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+        { get: () => config.wrong_color || defaultConfig.wrong_color, set: (v) => { config.wrong_color = v; window.elementSdk.setConfig({ wrong_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['quiz_title', config.quiz_title || defaultConfig.quiz_title],
+      ['start_button_text', config.start_button_text || defaultConfig.start_button_text]
+    ])
+  });
+}
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f0a680c06959fc2',t:'MTc3NjkyMTQ5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
